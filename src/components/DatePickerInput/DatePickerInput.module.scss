@@ -1,0 +1,60 @@
+.date-picker-input {
+  height: 44px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--date-picker-input-border-radius);
+
+  /* Chrome, Safari, Edge, Opera */
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Firefox */
+  &[type='number'] {
+    -moz-appearance: textfield;
+  }
+
+  &.error {
+    border-width: 1px;
+    border-style: solid;
+  }
+
+  &:focus {
+    outline-width: 1px;
+    outline-style: solid;
+  }
+}
+
+.date-picker-input.light {
+  background-color: var(--date-picker-color-input-background);
+  border-color: var(--date-picker-color-input-border);
+  color: var(--date-picker-color-input-text);
+  caret-color: var(--date-picker-color-input-caret);
+
+  &.error {
+    border-color: var(--date-picker-color-input-error);
+  }
+
+  &:focus {
+    outline-color: var(--date-picker-color-input-focus);
+  }
+}
+
+.date-picker-input.dark {
+  background-color: var(--date-picker-color-dark-input-background);
+  border-color: var(--date-picker-color-dark-input-border);
+  color: var(--date-picker-color-dark-input-text);
+  caret-color: var(--date-picker-color-dark-input-caret);
+
+  &.error {
+    border-color: var(--date-picker-color-dark-input-error);
+  }
+
+  &:focus {
+    outline-color: var(--date-picker-color-dark-input-focus);
+  }
+}

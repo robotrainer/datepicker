@@ -1,0 +1,5 @@
+@import './variables/default';
+
+body {
+  @import "../../components/lkm/DatePicker.module.scss";
+}

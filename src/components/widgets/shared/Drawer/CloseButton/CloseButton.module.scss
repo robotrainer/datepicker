@@ -1,0 +1,30 @@
+.drawer-close-btn {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  width: 36px;
+  height: 36px;
+  padding: 10px;
+  box-sizing: border-box;
+  --close-btn-color: #8e8e8e;
+  transform: rotate(45deg);
+  fill: currentColor;
+
+  // width: 30px;
+  // height: 30px;
+  // margin: 8px 0 0 12px;
+  // pointer-events: none;
+
+  svg {
+    fill: var(--close-btn-color);
+    height: 100%;
+    width: 100%;
+    transition: 0.1s;
+
+    cursor: pointer;
+
+    &:hover {
+      fill: black;
+    }
+  }
+}

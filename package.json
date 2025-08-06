@@ -1,0 +1,48 @@
+{
+  "name": "module-template",
+  "version": "0.0.0",
+  "description": "Template for modules",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm version patch --commit-hooks false --git-tag-version false && webpack --config './webpack/webpack.prod.js'",
+    "deploy:remote": "lftp ftp://anonymous:@88.204.22.145:4045 -e \"set ssl:verify-certificate false; cd devs; put ./dist/main.js -o _template-module.js; exit\"",
+    "deploy:office": "lftp ftp://anonymous:@10.0.1.90:446 -e \"set ssl:verify-certificate false; cd devs; put ./dist/info.js -o _template-module.js; exit\"",
+    "build:deploy:remote": "npm run build && npm run deploy:remote",
+    "build:deploy:office": "npm run build && npm run deploy:office",
+    "start:office": "node server.js ./webpack/webpack.dev.office.js",
+    "start:remote": "node server.js ./webpack/webpack.dev.remote.js"
+  },
+  "author": "Developer",
+  "devDependencies": {
+    "@babel/core": "^7.13.10",
+    "@babel/plugin-proposal-class-properties": "^7.13.0",
+    "@babel/plugin-proposal-optional-chaining": "^7.13.12",
+    "@babel/plugin-transform-runtime": "^7.13.10",
+    "@babel/preset-env": "^7.13.12",
+    "@babel/preset-react": "^7.12.13",
+    "@babel/runtime": "^7.13.10",
+    "babel-loader": "^8.2.2",
+    "css-loader": "1.0.0",
+    "express": "4.17.1",
+    "find-free-port": "^2.0.0",
+    "node-sass": "4.12.0",
+    "prettier": "^3.0.0",
+    "sass": "^1.57.1",
+    "sass-loader": "10.4.1",
+    "stats-webpack-plugin": "^0.7.0",
+    "style-loader": "0.23.0",
+    "terser-webpack-plugin": "^1.4.1",
+    "webpack": "4.43.0",
+    "webpack-bundle-analyzer": "^4.7.0",
+    "webpack-cli": "3.3.11",
+    "webpack-dev-middleware": "3.7.2",
+    "webpack-hot-middleware": "^2.25.0",
+    "webpack-merge": "^5.8.0",
+    "webpack-visualizer-plugin": "^0.1.11"
+  },
+  "dependencies": {
+    "axios": "0.18.0",
+    "react": "16.14.0",
+    "react-dom": "16.14.0"
+  }
+}

@@ -1,0 +1,473 @@
+@mixin variables() {
+  --cldr-day-border-radius: 50%;
+  --cldr-month-border-radius: 100px;
+  --cldr-year-border-radius: 100px;
+
+  --cldr-color-accent: #ff3c00;
+  --cldr-color-background: #ffffff;
+  --cldr-color-text-header: #000000;
+  --cldr-color-text-cell: #000000;
+  --cldr-color-text-cell-selected: var(--cldr-color-accent);
+  --cldr-color-text-outer-day: rgba(0, 0, 0, 0.3);
+  --cldr-color-text-days-label: rgba(0, 0, 0, 0.3);
+  --cldr-color-background-cell-selected: rgba(255, 60, 0, 0.2);
+  --cldr-color-background-cell-hover: rgba(255, 60, 0, 0.2);
+
+  --cldr-color-dark-accent: #ff3c00;
+  --cldr-color-dark-background: #434343;
+  --cldr-color-dark-text-header: #ffffff;
+  --cldr-color-dark-text-cell: #ffffff;
+  --cldr-color-dark-text-cell-selected: var(--cldr-color-dark-text-cell);
+  --cldr-color-dark-text-outer-day: #767676;
+  --cldr-color-dark-text-days-label: #767676;
+  --cldr-color-dark-background-cell-selected: #d74a20;
+  --cldr-color-dark-background-cell-hover: #d74a20;
+}
+
+@include variables();
+
+.calendar {
+  @import './Chevron/Chevron.module.scss';
+  @import './Button/Button.module.scss';
+
+  height: 100%;
+  width: 100%;
+
+  .calendar-header {
+    height: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    column-gap: 10px;
+
+    .calendar-month-year {
+      display: flex;
+      align-items: center;
+      margin-left: 15px;
+
+      .month-year-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: currentColor;
+      }
+
+      .month-year-chevron {
+        height: 28px;
+        width: 28px;
+      }
+    }
+
+    .calendar-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      width: 48px;
+
+      .arrow-chevron {
+        height: 40px;
+        width: 40px;
+        fill: currentColor;
+      }
+
+      &.calendar-arrow-prev {
+        margin-left: auto;
+      }
+    }
+  }
+
+  .calendar-content {
+    position: relative;
+    display: flex;
+    height: calc(100% - 50px);
+    width: 100%;
+    min-width: 320px;
+    min-height: 290px;
+    overflow: hidden;
+
+    .calendar-grid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 100%;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      transition-timing-function: linear;
+      z-index: 0;
+
+      .calendar-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: content-box;
+        height: 100%;
+        width: 100%;
+
+        .calendar-cell-inner {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 34px;
+          min-width: 34px;
+          padding: 5px;
+          box-sizing: border-box;
+        }
+      }
+    }
+
+    .calendar-grid-days {
+      grid-template: repeat(7, auto) / repeat(7, 1fr);
+
+      .calendar-days-label {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .calendar-day {
+        font-size: 20px;
+        font-weight: 500;
+        cursor: pointer;
+
+        .calendar-cell-inner {
+          border-radius: var(--cldr-day-border-radius);
+        }
+
+        &.outer-day {
+        }
+
+        &.day-selected {
+        }
+
+        &.day-today {
+        }
+
+        &.day-disabled {
+          opacity: 0;
+          height: 0;
+          width: 0;
+          cursor: default;
+          pointer-events: none;
+        }
+
+        &:hover {
+        }
+      }
+    }
+
+    .calendar-grid-months {
+      grid-template: repeat(4, auto) / repeat(3, auto);
+
+      .calendar-month {
+        font-size: 20px;
+        font-weight: 500;
+        cursor: pointer;
+
+        .calendar-cell-inner {
+          min-width: calc(100% - 2px);
+          min-height: calc(100% - 5px);
+          border-radius: var(--cldr-month-border-radius);
+        }
+
+        &.month-selected {
+        }
+
+        &.month-today {
+        }
+
+        &:hover {
+        }
+      }
+    }
+
+    .calendar-grid-years {
+      grid-template: repeat(4, auto) / repeat(3, auto);
+
+      .calendar-year {
+        font-size: 20px;
+        font-weight: 500;
+        cursor: pointer;
+
+        .calendar-cell-inner {
+          min-width: calc(100% - 2px);
+          min-height: calc(100% - 5px);
+          border-radius: var(--cldr-year-border-radius);
+        }
+
+        &.year-selected {
+        }
+
+        &.year-today {
+        }
+
+        &:hover {
+        }
+      }
+    }
+  }
+}
+
+.calendar.light {
+  background-color: var(--cldr-color-background);
+
+  .calendar-header {
+    .calendar-month-year {
+      color: var(--cldr-color-text-header);
+
+      .month-year-chevron {
+        fill: var(--cldr-color-accent);
+      }
+    }
+
+    .calendar-arrow {
+      color: var(--cldr-color-accent);
+    }
+  }
+
+  .calendar-grid-days {
+    .calendar-days-label {
+      color: var(--cldr-color-text-days-label);
+    }
+
+    .calendar-day {
+      .calendar-cell-inner {
+        .calendar-cell-text {
+          color: var(--cldr-color-text-cell);
+        }
+      }
+
+      &.outer-day {
+        .calendar-cell-inner {
+          .calendar-cell-text {
+            color: var(--cldr-color-text-outer-day);
+          }
+        }
+      }
+
+      &.day-selected {
+        .calendar-cell-inner {
+          background-color: var(--cldr-color-background-cell-selected);
+
+          .calendar-cell-text {
+            color: var(--cldr-color-text-cell-selected);
+          }
+        }
+      }
+
+      &.day-today {
+        .calendar-cell-inner {
+          .calendar-cell-text {
+            color: var(--cldr-color-accent);
+          }
+        }
+      }
+
+      &:hover {
+        .calendar-cell-inner {
+          background-color: var(--cldr-color-background-cell-hover);
+        }
+      }
+    }
+  }
+
+  .calendar-grid-months {
+    .calendar-month {
+      .calendar-cell-inner {
+        .calendar-cell-text {
+          color: var(--cldr-color-text-cell);
+        }
+      }
+
+      &.month-today {
+        .calendar-cell-inner {
+          .calendar-cell-text {
+            color: var(--cldr-color-accent);
+          }
+        }
+      }
+
+      &.month-selected {
+        .calendar-cell-inner {
+          background-color: var(--cldr-color-background-cell-selected);
+
+          .calendar-cell-text {
+            color: var(--cldr-color-text-cell-selected);
+          }
+        }
+      }
+
+      &:hover {
+        .calendar-cell-inner {
+          background-color: var(--cldr-color-background-cell-hover);
+        }
+      }
+    }
+  }
+
+  .calendar-grid-years {
+    .calendar-year {
+      .calendar-cell-inner {
+        .calendar-cell-text {
+          color: var(--cldr-color-text-cell);
+        }
+      }
+
+      &.year-today {
+        .calendar-cell-inner {
+          .calendar-cell-text {
+            color: var(--cldr-color-accent);
+          }
+        }
+      }
+
+      &.year-selected {
+        .calendar-cell-inner {
+          background-color: var(--cldr-color-background-cell-selected);
+
+          .calendar-cell-text {
+            color: var(--cldr-color-text-cell-selected);
+          }
+        }
+      }
+
+      &:hover {
+        .calendar-cell-inner {
+          background-color: var(--cldr-color-background-cell-hover);
+        }
+      }
+    }
+  }
+}
+
+.calendar.dark {
+  background-color: var(--cldr-color-dark-background);
+
+  .calendar-header {
+    .calendar-month-year {
+      color: var(--cldr-color-dark-text-header);
+
+      .month-year-chevron {
+        fill: var(--cldr-color-dark-accent);
+      }
+    }
+
+    .calendar-arrow {
+      color: var(--cldr-color-dark-accent);
+    }
+  }
+
+  .calendar-grid-days {
+    .calendar-days-label {
+      color: var(--cldr-color-dark-text-days-label);
+    }
+
+    .calendar-day {
+      .calendar-cell-inner {
+        .calendar-cell-text {
+          color: var(--cldr-color-dark-text-cell);
+        }
+      }
+
+      &.outer-day {
+        .calendar-cell-inner {
+          .calendar-cell-text {
+            color: var(--cldr-color-dark-text-outer-day);
+          }
+        }
+      }
+
+      &.day-today {
+        .calendar-cell-inner {
+          .calendar-cell-text {
+            color: var(--cldr-color-dark-accent);
+          }
+        }
+      }
+
+      &.day-selected {
+        .calendar-cell-inner {
+          background-color: var(--cldr-color-dark-background-cell-selected);
+
+          .calendar-cell-text {
+            color: var(--cldr-color-dark-text-cell-selected);
+          }
+        }
+      }
+
+      &:hover {
+        .calendar-cell-inner {
+          background-color: var(--cldr-color-dark-background-cell-hover);
+        }
+      }
+    }
+  }
+
+  .calendar-grid-months {
+    .calendar-month {
+      .calendar-cell-inner {
+        .calendar-cell-text {
+          color: var(--cldr-color-dark-text-cell);
+        }
+      }
+
+      &.month-today {
+        .calendar-cell-inner {
+          .calendar-cell-text {
+            color: var(--cldr-color-dark-accent);
+          }
+        }
+      }
+
+      &.month-selected {
+        .calendar-cell-inner {
+          background-color: var(--cldr-color-dark-background-cell-selected);
+
+          .calendar-cell-text {
+            color: var(--cldr-color-dark-text-cell-selected);
+          }
+        }
+      }
+
+      &:hover {
+        .calendar-cell-inner {
+          background-color: var(--cldr-color-dark-background-cell-hover);
+        }
+      }
+    }
+  }
+
+  .calendar-grid-years {
+    .calendar-year {
+      .calendar-cell-inner {
+        .calendar-cell-text {
+          color: var(--cldr-color-dark-text-cell);
+        }
+      }
+
+      &.year-today {
+        .calendar-cell-inner {
+          .calendar-cell-text {
+            color: var(--cldr-color-dark-accent);
+          }
+        }
+      }
+
+      &.year-selected {
+        .calendar-cell-inner {
+          background-color: var(--cldr-color-dark-background-cell-selected);
+
+          .calendar-cell-text {
+            color: var(--cldr-color-dark-text-cell-selected);
+          }
+        }
+      }
+
+      &:hover {
+        .calendar-cell-inner {
+          background-color: var(--cldr-color-dark-background-cell-hover);
+        }
+      }
+    }
+  }
+}

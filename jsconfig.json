@@ -1,0 +1,23 @@
+{
+  "include": ["src/*", "src"],
+  "exclude": ["node_modules"],
+  "compilerOptions": {
+    "baseUrl": "./",
+    "allowJs": true,
+    "paths": {
+      "@assets/*": ["src/assets/*"],
+      "@packages/*": ["src/packages/*"],
+      "@components/*": ["src/components/*"],
+      "@widgets/*": ["src/components/widgets/*"],
+      "@api/*": ["src/API/*"],
+      "@constants/*": ["src/constants/*"],
+      "@utils/*": ["src/utils/*"],
+      "@errors/*": ["src/errors/*"],
+      "@pages/*": ["src/pages/*"],
+      "@layouts/*": ["src/layouts/*"],
+      "@providers/*": ["src/providers/*"],
+      "@stores/*": ["src/stores/*"],
+      "@/*": ["src/*"]
+    }
+  }
+}

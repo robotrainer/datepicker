@@ -1,0 +1,22 @@
+@import '../../widgets/shared/Drawer/Drawer.module.scss';
+
+.date-picker-popup-content {
+  border-radius: 20px 20px 0 0;
+
+  .drawer-content-wrapper {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.date-picker-popup-content.light {
+  .drawer-content-wrapper {
+    background-color: var(--date-picker-color-popup-background);
+  }
+}
+
+.date-picker-popup-content.dark {
+  .drawer-content-wrapper {
+    background-color: var(--date-picker-color-dark-popup-background);
+  }
+}

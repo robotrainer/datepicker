@@ -1,0 +1,71 @@
+.drawer-header {
+  --close-btn-color: #007aff;
+  --add-btn-color: #3a3a3a;
+  --btn-w-size: 100px;
+
+  height: 42px;
+  display: flex;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+  z-index: 99;
+  margin-bottom: 1px;
+  align-items: center;
+
+  &.bottom {
+    --close-btn-color: #ff9500;
+
+    a {
+      width: 120px;
+    }
+
+    .drawer-header-title {
+      --btn-w-size: 120px;
+    }
+  }
+
+  .drawer-close-btn {
+    position: relative;
+    inset: 0;
+  }
+
+  a {
+    // display: flex;
+    // justify-content: center;
+    // align-items: center;
+    // width: 100px;
+
+    &.close-btn {
+      color: var(--close-btn-color);
+    }
+
+    &.add-btn {
+      color: var(--add-btn-color);
+    }
+
+    // svg {
+    //   stroke: var(--close-btn-color);
+    //   height: 24px;
+    //   width: 18px;
+    //   margin-right: 7px;
+    //   stroke-width: 2px;
+    // }
+  }
+
+  .drawer-header-title {
+    width: 100%;
+    overflow: hidden;
+    // color: white;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    span {
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+    }
+  }
+}

@@ -1,0 +1,53 @@
+.resizable {
+  position: relative;
+
+  .resizer {
+    position: absolute;
+
+    @mixin resizer-h {
+      cursor: col-resize;
+      height: 100%;
+      top: 0;
+      width: 5px;
+    }
+
+    &.resizer-r {
+      @include resizer-h;
+      right: 0;
+    }
+
+    &.resizer-l {
+      @include resizer-h;
+      left: 0;
+    }
+
+    @mixin resizer-v {
+      cursor: row-resize;
+      width: 100%;
+      right: 0;
+      height: 5px;
+    }
+
+    &.resizer-t {
+      @include resizer-v;
+      top: 0;
+    }
+
+    &.resizer-b {
+      @include resizer-v;
+      bottom: 0;
+    }
+  }
+}
+
+.resizing-h {
+  cursor: col-resize !important;
+}
+
+.resizing-v {
+  cursor: row-resize !important;
+}
+
+.resizing-both {
+  cursor: all-scroll !important;
+}

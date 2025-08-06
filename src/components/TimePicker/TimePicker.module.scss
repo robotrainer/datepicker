@@ -1,0 +1,23 @@
+@mixin variables() {
+  --time-picker-color-background: #ffffff;
+
+  --time-picker-color-dark-background: #434343;
+}
+
+@include variables();
+
+.time-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.time-picker.light {
+  background-color: var(--time-picker-color-background);
+}
+
+.time-picker.dark {
+  background-color: var(--time-picker-color-dark-background);
+}
